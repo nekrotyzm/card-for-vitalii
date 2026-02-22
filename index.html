@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Pampuszek ❤️</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            overflow: hidden; display: flex; justify-content: center; 
+            align-items: center; background-color: #ffb7c5; 
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Falling Hearts Background */
+        .hearts-container { position: fixed; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .heart { position: absolute; color: #ff69b4; top: -20px; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+
+        /* THE CARD STRUCTURE */
+        .card { 
+            width: 320px; height: 460px; 
+            perspective: 1500px; cursor: pointer; z-index: 10;
+            position: relative;
+        }
+
+        /* INSIDE PAGE (Rectangle Image) */
+        .card-inside {
+            position: absolute; width: 100%; height: 100%;
+            background-color: #d63031; border-radius: 15px;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 20px; box-sizing: border-box;
+            border: 2px solid #ffb7c5;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 5;
+            justify-content: center;
+        }
+
+        /* FRONT COVER (Smooth Heart Image) */
+        .card-cover {
+            position: absolute; width: 100%; height: 100%;
+            transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: left; 
+            transform-style: preserve-3d;
+            z-index: 20;
+        }
+
+        .card.open .card-cover { transform: rotateY(-155deg); }
+
+        .cover-front, .cover-back {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; border-radius: 15px;
+            background-color: #d63031; border: 2px solid #ffb7c5;
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; padding: 20px; box-sizing: border-box;
+        }
+
+        .cover-back { transform: rotateY(180deg); }
+
+        /* FRONT IMAGE - SMOOTH HEART SHAPE */
+        .heart-glow-wrap {
+            position: relative;
+            width: 220px; height: 200px;
+            display: flex; justify-content: center; align-items: center;
+            filter: drop-shadow(0 0 15px rgba(255, 183, 197, 0.8));
+            animation: pulseGlow 2s infinite alternate;
+            margin-bottom: 10px;
+        }
+
+        .img-heart { 
+            width: 100%; height: 100%; object-fit: cover;
+            /* Smooth SVG Path Mask */
+            clip-path: url(#heart-mask);
+        }
+
+        /* INSIDE IMAGE - NORMAL RECTANGLE */
+        .img-square {
+            width: 100%; height: 210px; object-fit: cover;
+            border-radius: 10px; border: 2px solid #ffb7c5;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulseGlow {
+            from { filter: drop-shadow(0 0 8px rgba(255, 183, 197, 0.6)); }
+            to { filter: drop-shadow(0 0 22px rgba(255, 183, 197, 1)); }
+        }
+        
+        h3, p, .message-text { 
+            color: #ffb7c5; 
+            text-align: center; 
+            margin: 10px 0; 
+            font-family: 'Arial', sans-serif;
+        }
+
+        .message-text { 
+            font-size: 1.1em; 
+            font-weight: bold;
+            line-height: 1.4;
+            opacity: 0;
+            transition: opacity 0.8s ease-in;
+        }
+        
+        .card.open .message-text { opacity: 1; }
+
+        /* Invisible SVG for the Heart Shape */
+        .svg-defs { position: absolute; width: 0; height: 0; }
+
+    </style>
+</head>
+<body>
+
+    <svg class="svg-defs">
+        <defs>
+            <clipPath id="heart-mask" clipPathUnits="objectBoundingBox">
+                <path d="M0.5,0.88 C0.35,0.75,0.05,0.5,0.05,0.3 C0.05,0.15,0.2,0.05,0.35,0.05 C0.42,0.05,0.47,0.08,0.5,0.12 C0.53,0.08,0.58,0.05,0.65,0.05 C0.8,0.05,0.95,0.15,0.95,0.3 C0.95,0.5,0.65,0.75,0.5,0.88"></path>
+            </clipPath>
+        </defs>
+    </svg>
+
+    <div class="hearts-container"></div>
+
+    <div class="card" id="mainCard" onclick="toggleCard()">
+        
+        <div class="card-cover">
+            <div class="cover-front">
+                <div class="heart-glow-wrap">
+                    <img src="front.png" class="img-heart" alt="front.png">
+                </div>
+                <p style="font-size: 1.4em; font-weight: bold;">For Pampuszek ❤️</p>
+            </div>
+            <div class="cover-back">
+                <p style="font-size: 5em;">💗</p>
+            </div>
+        </div>
+
+        <div class="card-inside">
+            <img src="inside.png" class="img-square" alt="inside.png">
+            <h3>For my beloved Witalik</h3>
+            <p class="message-text">I love you forever and ever and ever - your Pysia</p>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleCard() {
+            const card = document.getElementById('mainCard');
+            card.classList.toggle('open');
+        }
+
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '💗';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 15 + 10 + 'px';
+            const dur = Math.random() * 3 + 4;
+            heart.style.animationDuration = dur + 's';
+            document.querySelector('.hearts-container').appendChild(heart);
+            setTimeout(() => heart.remove(), dur * 1000);
+        }, 500);
+    </script>
+</body>
+</html>
